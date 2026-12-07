@@ -15,6 +15,8 @@ import TaskListItem from '../components/tasks/TaskListItem';
 import TaskFilterModal, { TaskFilterOptions } from '../components/tasks/TaskFilterModal';
 import AddTaskModal from '../components/tasks/AddTaskModal';
 
+import TaskDetailsScreen from './TaskDetailsScreen';
+
 export default function TasksScreen() {
   const { theme } = useTheme();
   const { colors } = theme;
@@ -24,6 +26,7 @@ export default function TasksScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const [showAddTaskModal, setShowAddTaskModal] = useState(false);
   const [showFilterModal, setShowFilterModal] = useState(false);
+  const [selectedTask, setSelectedTask] = useState<Task | null>(null);
 
   const [filterOptions, setFilterOptions] = useState<TaskFilterOptions>({
     priority: 'all',
@@ -90,6 +93,18 @@ export default function TasksScreen() {
     });
   };
 
+  const handleUpdateTask = (updatedTask: Task) => {
+    setTasks((currentTasks) =>
+      currentTasks.map((task) => (task.id === updatedTask.id ? updatedTask : task)),
+    );
+    setSelectedTask(updatedTask);
+  };
+
+  const handleDeleteTask = (taskId: string) => {
+    setTasks((currentTasks) => currentTasks.filter((task) => task.id !== taskId));
+    setSelectedTask(null);
+  };
+
   const todayTasks = filteredTasks.filter((task) => getTaskCategory(task.dueDate) === 'today');
 
   const upcomingTasks = filteredTasks.filter(
@@ -109,7 +124,7 @@ export default function TasksScreen() {
         </View>
 
         {groupTasks.map((task) => (
-          <TaskListItem key={task.id} task={task} onToggle={toggleTask} />
+          <TaskListItem key={task.id} task={task} onToggle={toggleTask} onPress={setSelectedTask} />
         ))}
       </View>
     );
@@ -117,6 +132,17 @@ export default function TasksScreen() {
 
   const showGroupedTasks =
     selectedFilter === 'all' || selectedFilter === 'today' || selectedFilter === 'upcoming';
+
+  if (selectedTask) {
+    return (
+      <TaskDetailsScreen
+        task={selectedTask}
+        onBack={() => setSelectedTask(null)}
+        onUpdate={handleUpdateTask}
+        onDelete={handleDeleteTask}
+      />
+    );
+  }
 
   return (
     <SafeAreaView

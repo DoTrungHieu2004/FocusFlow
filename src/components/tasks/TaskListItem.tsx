@@ -10,11 +10,12 @@ import type { Task } from '../../data/tasks';
 interface TaskListItemProps {
   task: Task;
   onToggle: (id: string) => void;
+  onPress: (task: Task) => void;
 }
 
 const priorityColors = { high: '#EF4444', medium: '#F59E0B', low: '#0EA5E9' };
 
-export default function TaskListItem({ task, onToggle }: TaskListItemProps) {
+export default function TaskListItem({ task, onToggle, onPress }: TaskListItemProps) {
   const { theme } = useTheme();
   const { colors } = theme;
 
@@ -37,7 +38,12 @@ export default function TaskListItem({ task, onToggle }: TaskListItemProps) {
         )}
       </Pressable>
 
-      <View style={styles.content}>
+      <Pressable
+        onPress={() => onPress(task)}
+        style={styles.content}
+        accessibilityRole="button"
+        accessibilityLabel={`View task details: ${task.title}`}
+      >
         <Text
           numberOfLines={2}
           style={[
@@ -53,11 +59,14 @@ export default function TaskListItem({ task, onToggle }: TaskListItemProps) {
 
         <View style={styles.metadata}>
           <Text style={[styles.project, { color: colors.textSecondary }]}>{task.project}</Text>
+
           <View style={styles.dot} />
+
           <Clock3 size={12} color={colors.textSecondary} />
+
           <Text style={[styles.time, { color: colors.textSecondary }]}>{task.dueTime}</Text>
         </View>
-      </View>
+      </Pressable>
 
       <View style={[styles.priority, { backgroundColor: `${priorityColor}18` }]}>
         <Text style={[styles.priorityText, { color: priorityColor }]}>

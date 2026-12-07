@@ -4,12 +4,15 @@ export type TaskCategory = 'today' | 'upcoming';
 export interface Task {
   id: string;
   title: string;
+  description?: string;
   project: string;
   dueTime: string;
   dueDate: string;
   priority: TaskPriority;
   category: TaskCategory;
   completed: boolean;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export const initialTasks: Task[] = [

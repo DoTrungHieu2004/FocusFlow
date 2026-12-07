@@ -72,15 +72,20 @@ export default function AddTaskModal({ visible, onClose, onSubmit }: AddTaskModa
       return;
     }
 
+    const now = new Date().toISOString();
+
     const task: Task = {
       id: `task-${Date.now()}`,
       title: trimmedTitle,
+      description: '',
       project: project.trim() || 'Personal',
       dueDate: toDateKey(dueDate),
       dueTime: formatTime(dueDate),
       priority,
       category: getTaskCategory(toDateKey(dueDate)),
       completed: false,
+      createdAt: now,
+      updatedAt: now,
     };
 
     onSubmit(task);
