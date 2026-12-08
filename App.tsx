@@ -1,13 +1,13 @@
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ThemeProvider } from './src/theme/ThemeProvider';
-import TasksScreen from './src/screens/TasksScreen';
+import ProjectsScreen from './src/screens/ProjectsScreen';
 
 export default function App() {
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <TasksScreen />
+        <ProjectsScreen />
       </ThemeProvider>
     </SafeAreaProvider>
   );
