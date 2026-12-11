@@ -8,17 +8,22 @@ import { spacing } from '../constants/spacing';
 import { radius } from '../constants/radius';
 
 import { initialProjects, Project } from '../data/projects';
+import { initialTasks, Task } from '../data/tasks';
 
 import ProjectFilters, { ProjectFilter } from '../components/projects/ProjectFilters';
 import ProjectOverview from '../components/projects/ProjectOverview';
 import ProjectCard from '../components/projects/ProjectCard';
 import AddProjectModal from '../components/projects/AddProjectModal';
 
+import ProjectDetailsScreen from './ProjectDetailsScreen';
+
 export default function ProjectsScreen() {
   const { theme } = useTheme();
   const { colors } = theme;
 
   const [projects, setProjects] = useState(initialProjects);
+  const [tasks, setTasks] = useState<Task[]>(initialTasks);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [filter, setFilter] = useState<ProjectFilter>('all');
   const [search, setSearch] = useState('');
   const [showAddModal, setShowAddModal] = useState(false);
@@ -37,11 +42,92 @@ export default function ProjectsScreen() {
     });
   }, [projects, search, filter]);
 
+  const projectsWithProgress = useMemo(
+    () =>
+      projects.map((project) => {
+        const projectTasks = tasks.filter((task) => task.project === project.name);
+
+        return {
+          ...project,
+          totalTasks: projectTasks.length,
+          completedTasks: projectTasks.filter((task) => task.completed).length,
+        };
+      }),
+    [projects, tasks],
+  );
+
   const handleCreateProject = (project: Project) => {
     setProjects((current) => [project, ...current]);
     setFilter('all');
     setSearch('');
   };
+
+  const handleUpdateProject = (updatedProject: Project) => {
+    setProjects((current) =>
+      current.map((project) => (project.id === updatedProject.id ? updatedProject : project)),
+    );
+
+    if (updatedProject.name !== selectedProject?.name) {
+      setTasks((current) =>
+        current.map((task) =>
+          task.project === selectedProject?.name
+            ? {
+                ...task,
+                project: updatedProject.name,
+                updatedAt: new Date().toISOString(),
+              }
+            : task,
+        ),
+      );
+    }
+
+    setSelectedProject(updatedProject);
+  };
+
+  const handleDeleteProject = (projectId: string) => {
+    const deletedProject = projects.find((project) => project.id === projectId);
+
+    if (!deletedProject) return;
+
+    setTasks((current) =>
+      current.map((task) =>
+        task.project === deletedProject.name
+          ? {
+              ...task,
+              project: 'Personal',
+              updatedAt: new Date().toISOString(),
+            }
+          : task,
+      ),
+    );
+
+    setProjects((current) => current.filter((project) => project.id !== projectId));
+
+    setSelectedProject(null);
+  };
+
+  const handleToggleTask = (taskId: string) => {
+    setTasks((current) =>
+      current.map((task) =>
+        task.id === taskId
+          ? { ...task, completed: !task.completed, updatedAt: new Date().toISOString() }
+          : task,
+      ),
+    );
+  };
+
+  if (selectedProject) {
+    return (
+      <ProjectDetailsScreen
+        project={selectedProject}
+        tasks={tasks}
+        onBack={() => setSelectedProject(null)}
+        onUpdate={handleUpdateProject}
+        onDelete={handleDeleteProject}
+        onTaskToggle={handleToggleTask}
+      />
+    );
+  }
 
   return (
     <SafeAreaView
@@ -78,7 +164,7 @@ export default function ProjectsScreen() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <ProjectOverview projects={projects} />
+        <ProjectOverview projects={projectsWithProgress} />
 
         {/* Search */}
         <View
@@ -114,13 +200,7 @@ export default function ProjectsScreen() {
         {filteredProjects.length > 0 ? (
           <View style={styles.projectList}>
             {filteredProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onPress={(selected) => {
-                  console.log('Selected project:', selected.id);
-                }}
-              />
+              <ProjectCard key={project.id} project={project} onPress={setSelectedProject} />
             ))}
           </View>
         ) : (

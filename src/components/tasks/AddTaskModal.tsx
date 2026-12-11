@@ -8,9 +8,13 @@ import { radius } from '../../constants/radius';
 import { spacing } from '../../constants/spacing';
 
 import { getTaskCategory, Task, TaskPriority, toDateKey } from '../../data/tasks';
+import { Project } from '../../data/projects';
+
+import ProjectPicker from '../common/ProjectPicker';
 
 interface AddTaskModalProps {
   visible: boolean;
+  projects: Project[];
   onClose: () => void;
   onSubmit: (task: Task) => void;
 }
@@ -31,7 +35,7 @@ const formatDate = (date: Date) =>
 const formatTime = (date: Date) =>
   date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
-export default function AddTaskModal({ visible, onClose, onSubmit }: AddTaskModalProps) {
+export default function AddTaskModal({ visible, projects, onClose, onSubmit }: AddTaskModalProps) {
   const { theme } = useTheme();
   const { colors } = theme;
 
@@ -150,13 +154,10 @@ export default function AddTaskModal({ visible, onClose, onSubmit }: AddTaskModa
 
             <View style={styles.field}>
               <Text style={[styles.label, { color: colors.text }]}>Project</Text>
-              <TextInput
+              <ProjectPicker
+                projects={projects.filter((project) => project.status !== 'completed')}
                 value={project}
-                onChangeText={setProject}
-                placeholder="e.g. FocusFlow"
-                placeholderTextColor={colors.textSecondary}
-                style={inputStyle}
-                maxLength={60}
+                onChange={setProject}
               />
             </View>
 

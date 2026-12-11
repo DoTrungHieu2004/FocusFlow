@@ -8,10 +8,14 @@ import { radius } from '../../constants/radius';
 import { spacing } from '../../constants/spacing';
 
 import { getTaskCategory, Task, TaskPriority, toDateKey } from '../../data/tasks';
+import { Project } from '../../data/projects';
+
+import ProjectPicker from '../common/ProjectPicker';
 
 interface EditTaskModalProps {
   visible: boolean;
   task: Task;
+  projects: Project[];
   onClose: () => void;
   onSave: (task: Task) => void;
 }
@@ -58,7 +62,13 @@ const formatTime = (date: Date) =>
     minute: '2-digit',
   });
 
-export default function EditTaskModal({ visible, task, onClose, onSave }: EditTaskModalProps) {
+export default function EditTaskModal({
+  visible,
+  task,
+  projects,
+  onClose,
+  onSave,
+}: EditTaskModalProps) {
   const { theme } = useTheme();
   const { colors } = theme;
 
@@ -189,13 +199,10 @@ export default function EditTaskModal({ visible, task, onClose, onSave }: EditTa
 
             <View style={styles.field}>
               <Text style={[styles.label, { color: colors.text }]}>Project</Text>
-              <TextInput
+              <ProjectPicker
+                projects={projects.filter((project) => project.status !== 'completed')}
                 value={project}
-                onChangeText={setProject}
-                placeholder="Project name"
-                placeholderTextColor={colors.textSecondary}
-                style={inputStyle}
-                maxLength={60}
+                onChange={setProject}
               />
             </View>
 

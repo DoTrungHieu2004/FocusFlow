@@ -8,6 +8,7 @@ import { spacing } from '../constants/spacing';
 import { radius } from '../constants/radius';
 
 import { getTaskCategory, initialTasks, type Task, type TaskPriority } from '../data/tasks';
+import { initialProjects } from '../data/projects';
 
 import TaskFilters, { TaskFilter } from '../components/tasks/TaskFilters';
 import TaskSummary from '../components/tasks/TaskSummary';
@@ -261,6 +262,7 @@ export default function TasksScreen() {
 
       <AddTaskModal
         visible={showAddTaskModal}
+        projects={initialProjects}
         onClose={() => setShowAddTaskModal(false)}
         onSubmit={handleCreateTask}
       />

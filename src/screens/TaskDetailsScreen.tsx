@@ -18,6 +18,7 @@ import { spacing } from '../constants/spacing';
 import { radius } from '../constants/radius';
 
 import { Task } from '../data/tasks';
+import { initialProjects } from '../data/projects';
 
 import EditTaskModal from '../components/tasks/EditTaskModal';
 
@@ -289,6 +290,7 @@ export default function TaskDetailsScreen({
       <EditTaskModal
         visible={showEditModal}
         task={task}
+        projects={initialProjects}
         onClose={() => setShowEditModal(false)}
         onSave={onUpdate}
       />
