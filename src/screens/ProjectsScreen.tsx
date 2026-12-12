@@ -107,12 +107,19 @@ export default function ProjectsScreen() {
   };
 
   const handleToggleTask = (taskId: string) => {
-    setTasks((current) =>
-      current.map((task) =>
-        task.id === taskId
-          ? { ...task, completed: !task.completed, updatedAt: new Date().toISOString() }
-          : task,
-      ),
+    setTasks((currentTasks) =>
+      currentTasks.map((task) => {
+        if (task.id !== taskId) return task;
+
+        const completed = !task.completed;
+
+        return {
+          ...task,
+          completed,
+          completedAt: completed ? new Date().toISOString() : null,
+          updatedAt: new Date().toISOString(),
+        };
+      }),
     );
   };
 

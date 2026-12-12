@@ -11,6 +11,7 @@ export interface Task {
   priority: TaskPriority;
   category: TaskCategory;
   completed: boolean;
+  completedAt?: string | null;
   createdAt?: string;
   updatedAt?: string;
 }
