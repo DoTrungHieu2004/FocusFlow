@@ -1,25 +1,25 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useTheme } from '../theme/useTheme';
-import { spacing } from '../constants/spacing';
+import { useTheme } from '../../theme/useTheme';
+import { spacing } from '../../constants/spacing';
 
-import { Project } from '../data/projects';
-import { Task } from '../data/tasks';
+import { Project } from '../../data/projects';
+import { Task } from '../../data/tasks';
 import {
   getPriorityDistribution,
   getProductivitySummary,
   getProjectProgress,
   getRecentActivity,
   getWeeklyProductivity,
-} from '../data/insights';
+} from '../../data/insights';
 
-import { InsightsHeader } from '../components/insights/InsightsHeader';
-import { ProductivityOverview } from '../components/insights/ProductivityOverview';
-import { WeeklyProductivityChart } from '../components/insights/WeeklyProductivityChart';
-import { TaskDistributionChart } from '../components/insights/TaskDistributionChart';
-import { ProjectProgressList } from '../components/insights/ProjectProgressList';
-import { RecentActivityList } from '../components/insights/RecentActivityList';
+import { InsightsHeader } from '../../components/insights/InsightsHeader';
+import { ProductivityOverview } from '../../components/insights/ProductivityOverview';
+import { WeeklyProductivityChart } from '../../components/insights/WeeklyProductivityChart';
+import { TaskDistributionChart } from '../../components/insights/TaskDistributionChart';
+import { ProjectProgressList } from '../../components/insights/ProjectProgressList';
+import { RecentActivityList } from '../../components/insights/RecentActivityList';
 
 interface Props {
   tasks: Task[];

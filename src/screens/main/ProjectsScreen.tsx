@@ -3,19 +3,19 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FolderKanban, Plus, Search, SlidersHorizontal } from 'lucide-react-native';
 
-import { useTheme } from '../theme/useTheme';
-import { spacing } from '../constants/spacing';
-import { radius } from '../constants/radius';
+import { useTheme } from '../../theme/useTheme';
+import { spacing } from '../../constants/spacing';
+import { radius } from '../../constants/radius';
 
-import { initialProjects, Project } from '../data/projects';
-import { initialTasks, Task } from '../data/tasks';
+import { initialProjects, Project } from '../../data/projects';
+import { initialTasks, Task } from '../../data/tasks';
 
-import ProjectFilters, { ProjectFilter } from '../components/projects/ProjectFilters';
-import ProjectOverview from '../components/projects/ProjectOverview';
-import ProjectCard from '../components/projects/ProjectCard';
-import AddProjectModal from '../components/projects/AddProjectModal';
+import ProjectFilters, { ProjectFilter } from '../../components/projects/ProjectFilters';
+import ProjectOverview from '../../components/projects/ProjectOverview';
+import ProjectCard from '../../components/projects/ProjectCard';
+import AddProjectModal from '../../components/projects/AddProjectModal';
 
-import ProjectDetailsScreen from './ProjectDetailsScreen';
+import ProjectDetailsScreen from './../ProjectDetailsScreen';
 
 export default function ProjectsScreen() {
   const { theme } = useTheme();

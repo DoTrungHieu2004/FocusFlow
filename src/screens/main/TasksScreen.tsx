@@ -3,20 +3,20 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CalendarDays, Plus, Search, SlidersHorizontal } from 'lucide-react-native';
 
-import { useTheme } from '../theme/useTheme';
-import { spacing } from '../constants/spacing';
-import { radius } from '../constants/radius';
+import { useTheme } from '../../theme/useTheme';
+import { spacing } from '../../constants/spacing';
+import { radius } from '../../constants/radius';
 
-import { getTaskCategory, initialTasks, type Task, type TaskPriority } from '../data/tasks';
-import { initialProjects } from '../data/projects';
+import { getTaskCategory, initialTasks, type Task, type TaskPriority } from '../../data/tasks';
+import { initialProjects } from '../../data/projects';
 
-import TaskFilters, { TaskFilter } from '../components/tasks/TaskFilters';
-import TaskSummary from '../components/tasks/TaskSummary';
-import TaskListItem from '../components/tasks/TaskListItem';
-import TaskFilterModal, { TaskFilterOptions } from '../components/tasks/TaskFilterModal';
-import AddTaskModal from '../components/tasks/AddTaskModal';
+import TaskFilters, { TaskFilter } from '../../components/tasks/TaskFilters';
+import TaskSummary from '../../components/tasks/TaskSummary';
+import TaskListItem from '../../components/tasks/TaskListItem';
+import TaskFilterModal, { TaskFilterOptions } from '../../components/tasks/TaskFilterModal';
+import AddTaskModal from '../../components/tasks/AddTaskModal';
 
-import TaskDetailsScreen from './TaskDetailsScreen';
+import TaskDetailsScreen from './../TaskDetailsScreen';
 
 export default function TasksScreen() {
   const { theme } = useTheme();

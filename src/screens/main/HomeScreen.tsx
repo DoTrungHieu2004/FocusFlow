@@ -3,18 +3,17 @@ import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChevronRight } from 'lucide-react-native';
 
-import { AppDivider, AppText } from '../components/ui';
-import { DashboardHeader } from '../components/home/DashboardHeader';
-import { DailyOverviewCard } from '../components/home/DailyOverviewCard';
-import { TaskItem } from '../components/home/TaskItem';
-import { QuickActions } from '../components/home/QuickActions';
-import { ProjectSection } from '../components/home/ProjectSection';
-import { UpcomingSection } from '../components/home/UpcomingSection';
+import { AppDivider, AppText } from '../../components/ui';
+import { initialTasks, projects, Task } from '../../data/dashboard';
+import { DashboardHeader } from '../../components/home/DashboardHeader';
+import { DailyOverviewCard } from '../../components/home/DailyOverviewCard';
+import { QuickActions } from '../../components/home/QuickActions';
+import { TaskItem } from '../../components/home/TaskItem';
+import { ProjectSection } from '../../components/home/ProjectSection';
+import { UpcomingSection } from '../../components/home/UpcomingSection';
 
-import { useTheme } from '../theme/useTheme';
-import { spacing } from '../constants/spacing';
-
-import { initialTasks, projects, Task } from '../data/dashboard';
+import { useTheme } from '../../theme/useTheme';
+import { spacing } from '../../constants/spacing';
 
 export default function HomeScreen() {
   const { theme } = useTheme();

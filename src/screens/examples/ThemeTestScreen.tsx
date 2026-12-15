@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { spacing } from '../constants/spacing';
-import { radius } from '../constants/radius';
-import { useTheme } from '../theme/useTheme';
+import { spacing } from '../../constants/spacing';
+import { radius } from '../../constants/radius';
+import { useTheme } from '../../theme/useTheme';
 
 export default function ThemeTestScreen() {
   const { theme, mode, isDark, setMode } = useTheme();
