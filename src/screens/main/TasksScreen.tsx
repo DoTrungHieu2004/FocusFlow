@@ -2,12 +2,15 @@ import { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CalendarDays, Plus, Search, SlidersHorizontal } from 'lucide-react-native';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../constants/spacing';
 import { radius } from '../../constants/radius';
+import { TAB_BAR_CONTENT_OFFSET } from '../../constants/layout';
 
-import { getTaskCategory, initialTasks, type Task, type TaskPriority } from '../../data/tasks';
+import { getTaskCategory, type Task, type TaskPriority } from '../../data/tasks';
 import { initialProjects } from '../../data/projects';
 
 import TaskFilters, { TaskFilter } from '../../components/tasks/TaskFilters';
@@ -16,18 +19,19 @@ import TaskListItem from '../../components/tasks/TaskListItem';
 import TaskFilterModal, { TaskFilterOptions } from '../../components/tasks/TaskFilterModal';
 import AddTaskModal from '../../components/tasks/AddTaskModal';
 
-import TaskDetailsScreen from './../TaskDetailsScreen';
+import { useAppData } from '../../contexts/AppDataContext/useAppData';
+import { RootStackParamList } from '../../navigation/types';
 
 export default function TasksScreen() {
   const { theme } = useTheme();
   const { colors } = theme;
 
-  const [tasks, setTasks] = useState<Task[]>(initialTasks);
+  const { tasks, addTask, updateTask, deleteTask, toggleTask } = useAppData();
+
   const [selectedFilter, setSelectedFilter] = useState<TaskFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showAddTaskModal, setShowAddTaskModal] = useState(false);
   const [showFilterModal, setShowFilterModal] = useState(false);
-  const [selectedTask, setSelectedTask] = useState<Task | null>(null);
 
   const [filterOptions, setFilterOptions] = useState<TaskFilterOptions>({
     priority: 'all',
@@ -73,14 +77,13 @@ export default function TasksScreen() {
     });
   }, [tasks, searchQuery, selectedFilter, filterOptions]);
 
-  const toggleTask = (id: string) => {
-    setTasks((currentTasks) =>
-      currentTasks.map((task) => (task.id === id ? { ...task, completed: !task.completed } : task)),
-    );
+  const handleToggleTask = (taskId: string) => {
+    toggleTask(taskId);
   };
 
-  const handleCreateTask = (task: Task) => {
-    setTasks((currentTasks) => [task, ...currentTasks]);
+  const handleCreateTask = (taskData: Omit<Task, 'id'>) => {
+    addTask(taskData);
+    setShowAddTaskModal(false);
   };
 
   const handleApplyFilters = (options: TaskFilterOptions) => {
@@ -95,15 +98,11 @@ export default function TasksScreen() {
   };
 
   const handleUpdateTask = (updatedTask: Task) => {
-    setTasks((currentTasks) =>
-      currentTasks.map((task) => (task.id === updatedTask.id ? updatedTask : task)),
-    );
-    setSelectedTask(updatedTask);
+    updateTask(updatedTask);
   };
 
   const handleDeleteTask = (taskId: string) => {
-    setTasks((currentTasks) => currentTasks.filter((task) => task.id !== taskId));
-    setSelectedTask(null);
+    deleteTask(taskId);
   };
 
   const todayTasks = filteredTasks.filter((task) => getTaskCategory(task.dueDate) === 'today');
@@ -125,7 +124,7 @@ export default function TasksScreen() {
         </View>
 
         {groupTasks.map((task) => (
-          <TaskListItem key={task.id} task={task} onToggle={toggleTask} onPress={setSelectedTask} />
+          <TaskListItem key={task.id} task={task} onToggle={toggleTask} onPress={handleTaskPress} />
         ))}
       </View>
     );
@@ -134,21 +133,18 @@ export default function TasksScreen() {
   const showGroupedTasks =
     selectedFilter === 'all' || selectedFilter === 'today' || selectedFilter === 'upcoming';
 
-  if (selectedTask) {
-    return (
-      <TaskDetailsScreen
-        task={selectedTask}
-        onBack={() => setSelectedTask(null)}
-        onUpdate={handleUpdateTask}
-        onDelete={handleDeleteTask}
-      />
-    );
-  }
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
+  const handleTaskPress = (task: Task) => {
+    navigation.navigate('TaskDetails', {
+      taskId: task.id,
+    });
+  };
 
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: colors.background }]}
-      edges={['top', 'left', 'right', 'bottom']}
+      edges={['top', 'left', 'right']}
     >
       {/* Fixed header */}
       <View
@@ -301,7 +297,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   scrollView: { flex: 1 },
-  scrollContent: { padding: spacing.xl, paddingBottom: spacing['2xl'], gap: spacing.xl },
+  scrollContent: { padding: spacing.xl, paddingBottom: 110, gap: spacing.xl },
   searchContainer: {
     minHeight: 48,
     flexDirection: 'row',
@@ -339,6 +335,7 @@ const styles = StyleSheet.create({
   emptyTitle: { fontSize: 16, fontWeight: '700' },
   emptyDescription: { fontSize: 12, textAlign: 'center' },
   footer: {
+    bottom: TAB_BAR_CONTENT_OFFSET + 22,
     paddingHorizontal: spacing.xl,
     paddingTop: spacing.md,
     paddingBottom: spacing.md,

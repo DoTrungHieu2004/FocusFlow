@@ -2,9 +2,13 @@ import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChevronLeft, Info, ShieldCheck } from 'lucide-react-native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useNavigation } from '@react-navigation/native';
 
 import { useTheme } from '../theme/useTheme';
 import { spacing } from '../constants/spacing';
+
+import { ProfileStackParamList } from '../navigation/types';
 
 import { AppCard, AppText } from '../components/ui';
 import { ProfileSection } from '../components/profile/ProfileSection';
@@ -12,13 +16,13 @@ import { ProfileMenuItem } from '../components/profile/ProfileMenuItem';
 import { ThemeSelector } from '../components/settings/ThemeSelector';
 import { SettingSwitch } from '../components/settings/SettingSwitch';
 
-interface Props {
-  onBack: () => void;
-}
+type SettingsNavigationProp = NativeStackNavigationProp<ProfileStackParamList, 'Settings'>;
 
-export const SettingsScreen = ({ onBack }: Props) => {
+export default function SettingsScreen() {
   const { theme } = useTheme();
   const { colors } = theme;
+
+  const navigation = useNavigation<SettingsNavigationProp>();
 
   const [taskReminders, setTaskReminders] = useState(true);
   const [dailySummary, setDailySummary] = useState(false);
@@ -37,7 +41,7 @@ export const SettingsScreen = ({ onBack }: Props) => {
       <View style={[styles.header, { borderBottomColor: colors.border }]}>
         <View style={styles.headerLeft}>
           <Pressable style={[styles.backButton, { backgroundColor: colors.surface }]}>
-            <ChevronLeft size={22} color={colors.text} onPress={onBack} />
+            <ChevronLeft size={22} color={colors.text} onPress={() => navigation.goBack()} />
           </Pressable>
 
           <AppText variant="h3">Settings</AppText>
@@ -109,7 +113,7 @@ export const SettingsScreen = ({ onBack }: Props) => {
       </ScrollView>
     </SafeAreaView>
   );
-};
+}
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },

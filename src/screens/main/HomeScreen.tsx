@@ -1,10 +1,8 @@
-import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChevronRight } from 'lucide-react-native';
 
 import { AppDivider, AppText } from '../../components/ui';
-import { initialTasks, projects, Task } from '../../data/dashboard';
 import { DashboardHeader } from '../../components/home/DashboardHeader';
 import { DailyOverviewCard } from '../../components/home/DailyOverviewCard';
 import { QuickActions } from '../../components/home/QuickActions';
@@ -15,18 +13,18 @@ import { UpcomingSection } from '../../components/home/UpcomingSection';
 import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../constants/spacing';
 
+import { useAppData } from '../../contexts/AppDataContext/useAppData';
+
 export default function HomeScreen() {
   const { theme } = useTheme();
   const { colors } = theme;
 
-  const [tasks, setTasks] = useState<Task[]>(initialTasks);
+  const { tasks, projects, toggleTask } = useAppData();
 
   const completedCount = tasks.filter((task) => task.completed).length;
 
-  const toggleTask = (id: string) => {
-    setTasks((currentTasks) =>
-      currentTasks.map((task) => (task.id === id ? { ...task, completed: !task.completed } : task)),
-    );
+  const handleToggleTask = (taskId: string) => {
+    toggleTask(taskId);
   };
 
   const handleAddTask = () => {
@@ -109,7 +107,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: spacing.xl,
     paddingTop: spacing.lg,
-    paddingBottom: spacing['2xl'],
+    paddingBottom: 110,
     gap: spacing.xl,
   },
   section: { gap: spacing.md },

@@ -5,8 +5,6 @@ import { CircleHelp, Info, LockKeyhole, LogOut, Settings, UserRoundPen } from 'l
 import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../constants/spacing';
 
-import { Project } from '../../data/projects';
-import { Task } from '../../data/tasks';
 import { getProductivitySummary } from '../../data/insights';
 import { initialProfile } from '../../data/profile';
 
@@ -15,33 +13,20 @@ import { ProfileHeader } from '../../components/profile/ProfileHeader';
 import { ProfileStats } from '../../components/profile/ProfileStats';
 import { ProfileSection } from '../../components/profile/ProfileSection';
 import { ProfileMenuItem } from '../../components/profile/ProfileMenuItem';
+import { useAppData } from '../../contexts/AppDataContext/useAppData';
 
-interface Props {
-  tasks: Task[];
-  projects: Project[];
-  onSettingsPress: () => void;
-  onEditProfile?: () => void;
-  onChangePassword?: () => void;
-  onLogout?: () => void;
-}
-
-export const ProfileScreen = ({
-  tasks,
-  projects,
-  onSettingsPress,
-  onEditProfile,
-  onChangePassword,
-  onLogout,
-}: Props) => {
+export default function ProfileScreen() {
   const { theme } = useTheme();
   const { colors } = theme;
+
+  const { tasks, projects, completedTasks, completionRate } = useAppData();
 
   const summary = getProductivitySummary(tasks);
 
   const handleLogout = () => {
     Alert.alert('Log out', 'Are you sure you want to log out of FocusFlow?', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Log out', style: 'destructive', onPress: onLogout },
+      { text: 'Log out', style: 'destructive', onPress: () => console.log('') },
     ]);
   };
 
@@ -52,7 +37,7 @@ export const ProfileScreen = ({
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: colors.background }]}
-      edges={['top', 'left', 'right']}
+      edges={['top', 'left', 'right', 'bottom']}
     >
       <View style={styles.header}>
         <View>
@@ -64,10 +49,7 @@ export const ProfileScreen = ({
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
-        <ProfileHeader
-          profile={initialProfile}
-          onEdit={onEditProfile ?? (() => showComingSoon('Edit profile'))}
-        />
+        <ProfileHeader profile={initialProfile} onEdit={() => showComingSoon('Edit profile')} />
 
         <ProfileStats
           completedTasks={summary.completedTasks}
@@ -80,13 +62,13 @@ export const ProfileScreen = ({
             icon={UserRoundPen}
             title="Edit profile"
             subtitle="Update your personal information"
-            onPress={onEditProfile ?? (() => showComingSoon('Edit profile'))}
+            onPress={() => showComingSoon('Edit profile')}
           />
           <ProfileMenuItem
             icon={LockKeyhole}
             title="Change password"
             subtitle="Update your account password"
-            onPress={onChangePassword ?? (() => showComingSoon('Change password'))}
+            onPress={() => showComingSoon('Change password')}
             showDivider={false}
           />
         </ProfileSection>
@@ -96,7 +78,7 @@ export const ProfileScreen = ({
             icon={Settings}
             title="Settings"
             subtitle="Appearance and app preferences"
-            onPress={onSettingsPress}
+            onPress={() => navigation.navigate('Settings')}
             showDivider={false}
           />
         </ProfileSection>
@@ -135,11 +117,11 @@ export const ProfileScreen = ({
       </ScrollView>
     </SafeAreaView>
   );
-};
+}
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   header: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, paddingBottom: spacing.sm },
-  content: { paddingHorizontal: spacing.xl, paddingBottom: spacing['3xl'], gap: spacing.xl },
+  content: { paddingHorizontal: spacing.xl, paddingBottom: 110, gap: spacing.xl },
   footer: { alignItems: 'center', paddingVertical: spacing.md },
 });

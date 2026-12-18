@@ -2,28 +2,37 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FolderKanban, Plus, Search, SlidersHorizontal } from 'lucide-react-native';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../constants/spacing';
 import { radius } from '../../constants/radius';
+import { TAB_BAR_HEIGHT } from '../../constants/layout';
 
-import { initialProjects, Project } from '../../data/projects';
-import { initialTasks, Task } from '../../data/tasks';
+import { Project } from '../../data/projects';
 
 import ProjectFilters, { ProjectFilter } from '../../components/projects/ProjectFilters';
 import ProjectOverview from '../../components/projects/ProjectOverview';
 import ProjectCard from '../../components/projects/ProjectCard';
 import AddProjectModal from '../../components/projects/AddProjectModal';
 
-import ProjectDetailsScreen from './../ProjectDetailsScreen';
+import { useAppData } from '../../contexts/AppDataContext/useAppData';
+import { RootStackParamList } from '../../navigation/types';
 
 export default function ProjectsScreen() {
   const { theme } = useTheme();
   const { colors } = theme;
 
-  const [projects, setProjects] = useState(initialProjects);
-  const [tasks, setTasks] = useState<Task[]>(initialTasks);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const {
+    projectsWithProgress: projects,
+    tasks,
+    addProject,
+    updateProject,
+    deleteProject,
+    toggleTask,
+  } = useAppData();
+
   const [filter, setFilter] = useState<ProjectFilter>('all');
   const [search, setSearch] = useState('');
   const [showAddModal, setShowAddModal] = useState(false);
@@ -56,85 +65,30 @@ export default function ProjectsScreen() {
     [projects, tasks],
   );
 
-  const handleCreateProject = (project: Project) => {
-    setProjects((current) => [project, ...current]);
-    setFilter('all');
-    setSearch('');
+  const handleCreateProject = (project: Omit<Project, 'id'>) => {
+    addProject(project);
+    setShowAddModal(false);
   };
 
   const handleUpdateProject = (updatedProject: Project) => {
-    setProjects((current) =>
-      current.map((project) => (project.id === updatedProject.id ? updatedProject : project)),
-    );
-
-    if (updatedProject.name !== selectedProject?.name) {
-      setTasks((current) =>
-        current.map((task) =>
-          task.project === selectedProject?.name
-            ? {
-                ...task,
-                project: updatedProject.name,
-                updatedAt: new Date().toISOString(),
-              }
-            : task,
-        ),
-      );
-    }
-
-    setSelectedProject(updatedProject);
+    updateProject(updatedProject);
   };
 
   const handleDeleteProject = (projectId: string) => {
-    const deletedProject = projects.find((project) => project.id === projectId);
-
-    if (!deletedProject) return;
-
-    setTasks((current) =>
-      current.map((task) =>
-        task.project === deletedProject.name
-          ? {
-              ...task,
-              project: 'Personal',
-              updatedAt: new Date().toISOString(),
-            }
-          : task,
-      ),
-    );
-
-    setProjects((current) => current.filter((project) => project.id !== projectId));
-
-    setSelectedProject(null);
+    deleteProject(projectId);
   };
 
   const handleToggleTask = (taskId: string) => {
-    setTasks((currentTasks) =>
-      currentTasks.map((task) => {
-        if (task.id !== taskId) return task;
-
-        const completed = !task.completed;
-
-        return {
-          ...task,
-          completed,
-          completedAt: completed ? new Date().toISOString() : null,
-          updatedAt: new Date().toISOString(),
-        };
-      }),
-    );
+    toggleTask(taskId);
   };
 
-  if (selectedProject) {
-    return (
-      <ProjectDetailsScreen
-        project={selectedProject}
-        tasks={tasks}
-        onBack={() => setSelectedProject(null)}
-        onUpdate={handleUpdateProject}
-        onDelete={handleDeleteProject}
-        onTaskToggle={handleToggleTask}
-      />
-    );
-  }
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
+  const handleProjectPress = (project: Project) => {
+    navigation.navigate('ProjectDetails', {
+      projectId: project.id,
+    });
+  };
 
   return (
     <SafeAreaView
@@ -207,7 +161,7 @@ export default function ProjectsScreen() {
         {filteredProjects.length > 0 ? (
           <View style={styles.projectList}>
             {filteredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} onPress={setSelectedProject} />
+              <ProjectCard key={project.id} project={project} onPress={handleProjectPress} />
             ))}
           </View>
         ) : (
@@ -291,6 +245,7 @@ const styles = StyleSheet.create({
   emptyTitle: { fontSize: 16, fontWeight: '700' },
   emptyDescription: { fontSize: 13, textAlign: 'center' },
   bottomAction: {
+    bottom: TAB_BAR_HEIGHT,
     paddingHorizontal: spacing.xl,
     paddingTop: spacing.md,
     paddingBottom: spacing.md,

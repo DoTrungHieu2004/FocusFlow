@@ -1,0 +1,3 @@
+export const TAB_BAR_HEIGHT = 66;
+export const TAB_BAR_BOTTOM_GAP = 10;
+export const TAB_BAR_CONTENT_OFFSET = TAB_BAR_HEIGHT + TAB_BAR_BOTTOM_GAP + 16;

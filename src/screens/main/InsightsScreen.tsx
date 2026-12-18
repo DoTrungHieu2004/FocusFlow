@@ -4,8 +4,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../constants/spacing';
 
-import { Project } from '../../data/projects';
-import { Task } from '../../data/tasks';
 import {
   getPriorityDistribution,
   getProductivitySummary,
@@ -21,14 +19,13 @@ import { TaskDistributionChart } from '../../components/insights/TaskDistributio
 import { ProjectProgressList } from '../../components/insights/ProjectProgressList';
 import { RecentActivityList } from '../../components/insights/RecentActivityList';
 
-interface Props {
-  tasks: Task[];
-  projects: Project[];
-}
+import { useAppData } from '../../contexts/AppDataContext/useAppData';
 
-export const InsightsScreen = ({ tasks, projects }: Props) => {
+export default function InsightsScreen() {
   const { theme } = useTheme();
   const { colors } = theme;
+
+  const { tasks, projects } = useAppData();
 
   const summary = getProductivitySummary(tasks);
   const weeklyData = getWeeklyProductivity(tasks);
@@ -39,7 +36,7 @@ export const InsightsScreen = ({ tasks, projects }: Props) => {
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: colors.background }]}
-      edges={['top', 'left', 'right']}
+      edges={['top', 'left', 'right', 'bottom']}
     >
       <View style={styles.header}>
         <InsightsHeader />
@@ -54,10 +51,10 @@ export const InsightsScreen = ({ tasks, projects }: Props) => {
       </ScrollView>
     </SafeAreaView>
   );
-};
+}
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   header: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, paddingBottom: spacing.lg },
-  scrollContent: { paddingHorizontal: spacing.xl, paddingBottom: spacing['3xl'], gap: spacing.xl },
+  scrollContent: { paddingHorizontal: spacing.xl, paddingBottom: 110, gap: spacing.xl },
 });
