@@ -1,12 +1,12 @@
 import { StyleSheet, View } from 'react-native';
 import { CheckCircle2, ListTodo, Target } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { ProductivitySummary } from '../../data/insights';
+import { ProductivitySummary } from '@/data/insights';
 
-import { AppCard, AppText } from '../ui';
+import { AppCard, AppText } from '@/components/ui';
 
 interface Props {
   summary: ProductivitySummary;

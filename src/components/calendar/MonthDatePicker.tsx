@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { useTheme } from '../../theme/useTheme';
+import { useTheme } from '@/theme/useTheme';
 
 import {
   addMonths,
@@ -10,7 +10,7 @@ import {
   getDateKey,
   getMonthDays,
   isSameDay,
-} from '../../utils/calendar.utils';
+} from '@/utils/calendar.utils';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react-native';
 
 interface MonthDatePickerProps {

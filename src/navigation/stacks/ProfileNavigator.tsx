@@ -1,8 +1,8 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-import { ProfileStackParamList } from '../types';
-import ProfileScreen from '../../screens/main/ProfileScreen';
-import SettingsScreen from '../../screens/SettingsScreen';
+import { ProfileStackParamList } from '@/navigation/types';
+import ProfileScreen from '@/screens/main/ProfileScreen';
+import SettingsScreen from '@/screens/SettingsScreen';
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
 

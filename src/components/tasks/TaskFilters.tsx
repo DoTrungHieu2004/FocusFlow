@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet } from 'react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
 export type TaskFilter = 'all' | 'today' | 'upcoming' | 'completed';
 

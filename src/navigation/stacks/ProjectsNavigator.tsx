@@ -1,11 +1,11 @@
 import { createNativeStackNavigator, NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { ProjectsStackParamList, RootStackParamList } from '../types';
-import { useAppData } from '../../contexts/AppDataContext/useAppData';
+import { ProjectsStackParamList, RootStackParamList } from '@/navigation/types';
+import { useAppData } from '@/contexts/AppDataContext/useAppData';
 
-import ProjectsScreen from '../../screens/main/ProjectsScreen';
-import ProjectDetailsScreen from '../../screens/ProjectDetailsScreen';
-import { MissingDataScreen } from '../../screens/MissingDataScreen';
+import ProjectsScreen from '@/screens/main/ProjectsScreen';
+import ProjectDetailsScreen from '@/screens/ProjectDetailsScreen';
+import { MissingDataScreen } from '@/screens/MissingDataScreen';
 
 const Stack = createNativeStackNavigator<ProjectsStackParamList>();
 

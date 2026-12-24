@@ -1,11 +1,11 @@
 import { createNativeStackNavigator, NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { RootStackParamList, TasksStackParamList } from '../types';
-import { useAppData } from '../../contexts/AppDataContext/useAppData';
+import { RootStackParamList, TasksStackParamList } from '@/navigation/types';
+import { useAppData } from '@/contexts/AppDataContext/useAppData';
 
-import TasksScreen from '../../screens/main/TasksScreen';
-import TaskDetailsScreen from '../../screens/TaskDetailsScreen';
-import { MissingDataScreen } from '../../screens/MissingDataScreen';
+import TasksScreen from '@/screens/main/TasksScreen';
+import TaskDetailsScreen from '@/screens/TaskDetailsScreen';
+import { MissingDataScreen } from '@/screens/MissingDataScreen';
 
 const Stack = createNativeStackNavigator<TasksStackParamList>();
 

@@ -1,11 +1,11 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { CircleCheck, Clock3, FolderKanban } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
-import { radius } from '../../constants/radius';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
 
-import { Project } from '../../data/projects';
+import { Project } from '@/data/projects';
 
 interface Props {
   projects: Project[];

@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Bell, ChevronDown } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { AppIcon, AppText } from '../ui';
+import { AppIcon, AppText } from '@/components/ui';
 
 export function DashboardHeader() {
   const { theme } = useTheme();

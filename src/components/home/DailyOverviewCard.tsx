@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
-import { radius } from '../../constants/radius';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
 
-import { AppIcon, AppText } from '../ui';
+import { AppIcon, AppText } from '@/components/ui';
 
 interface DailyOverviewCardProps {
   completed: number;

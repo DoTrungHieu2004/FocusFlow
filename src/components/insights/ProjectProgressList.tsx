@@ -1,12 +1,12 @@
 import { StyleSheet, View } from 'react-native';
 import { FolderKanban } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { Project } from '../../data/projects';
+import { Project } from '@/data/projects';
 
-import { AppBadge, AppCard, AppText } from '../ui';
+import { AppBadge, AppCard, AppText } from '@/components/ui';
 
 interface ProjectProgressItem extends Project {
   progress: number;

@@ -3,11 +3,11 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MainTabParamList } from './types';
 
 import TabBar from './TabBar';
-import HomeScreen from '../screens/main/HomeScreen';
+import HomeScreen from '@/screens/main/HomeScreen';
 import TasksNavigator from './stacks/TasksNavigator';
 import ProjectsNavigator from './stacks/ProjectsNavigator';
 import ProfileNavigator from './stacks/ProfileNavigator';
-import InsightsScreen from '../screens/main/InsightsScreen';
+import InsightsScreen from '@/screens/main/InsightsScreen';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 

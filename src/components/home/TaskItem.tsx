@@ -1,11 +1,11 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { CheckCircle2, Circle } from 'lucide-react-native';
 
-import type { Task } from '../../data/dashboard';
+import type { Task } from '@/data/dashboard';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
-import { AppBadge, AppIcon, AppText } from '../ui';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { AppBadge, AppIcon, AppText } from '@/components/ui';
 
 interface TaskItemProps {
   task: Task;

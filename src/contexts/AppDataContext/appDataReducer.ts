@@ -1,5 +1,5 @@
-import { Project } from '../../data/projects';
-import { Task } from '../../data/tasks';
+import { Project } from '@/data/projects';
+import { Task } from '@/data/tasks';
 
 import { AppDataState } from './appDataTypes';
 

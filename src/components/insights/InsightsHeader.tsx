@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 import { CalendarDays } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { AppText } from '../ui';
+import { AppText } from '@/components/ui';
 
 export const InsightsHeader = () => {
   const { theme } = useTheme();

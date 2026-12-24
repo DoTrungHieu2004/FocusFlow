@@ -1,12 +1,12 @@
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Text as SvgText } from 'react-native-svg';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { PriorityDistributionItem } from '../../data/insights';
+import { PriorityDistributionItem } from '@/data/insights';
 
-import { AppCard, AppText } from '../ui';
+import { AppCard, AppText } from '@/components/ui';
 
 interface Props {
   data: PriorityDistributionItem[];

@@ -1,8 +1,8 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { CalendarDays, CheckCircle2, Search } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 import {
   AppBadge,
   AppButton,
@@ -11,7 +11,7 @@ import {
   AppIcon,
   AppInput,
   AppText,
-} from '../../components/ui';
+} from '@/components/ui';
 
 export default function ComponentShowcaseScreen() {
   const { theme, mode, setMode } = useTheme();

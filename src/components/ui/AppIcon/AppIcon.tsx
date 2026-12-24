@@ -1,6 +1,6 @@
 import { LucideIcon } from 'lucide-react-native';
 
-import { useTheme } from '../../../theme/useTheme';
+import { useTheme } from '@/theme/useTheme';
 
 interface AppIconProps {
   icon: LucideIcon;

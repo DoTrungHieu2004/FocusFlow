@@ -13,14 +13,14 @@ import {
   Trash2,
 } from 'lucide-react-native';
 
-import { useTheme } from '../theme/useTheme';
-import { spacing } from '../constants/spacing';
-import { radius } from '../constants/radius';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
 
-import { Task } from '../data/tasks';
-import { initialProjects } from '../data/projects';
+import { Task } from '@/data/tasks';
+import { initialProjects } from '@/data/projects';
 
-import EditTaskModal from '../components/tasks/EditTaskModal';
+import EditTaskModal from '@/components/tasks/EditTaskModal';
 
 interface TaskDetailsScreenProps {
   task: Task;

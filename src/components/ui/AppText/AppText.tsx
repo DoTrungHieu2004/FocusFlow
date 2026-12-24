@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import { type TextStyle, type TextProps, Text } from 'react-native';
 
-import { useTheme } from '../../../theme/useTheme';
+import { useTheme } from '@/theme/useTheme';
 
 type TextVariant = 'h1' | 'h2' | 'h3' | 'h4' | 'body' | 'bodySmall' | 'caption' | 'label';
 

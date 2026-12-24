@@ -1,7 +1,7 @@
 import { type ReactNode, useCallback, useMemo, useReducer } from 'react';
 
-import { initialTasks, type Task } from '../../data/tasks';
-import { initialProjects, type Project } from '../../data/projects';
+import { initialTasks, type Task } from '@/data/tasks';
+import { initialProjects, type Project } from '@/data/projects';
 
 import { appDataReducer } from './appDataReducer';
 import type { AppDataContextValue } from './appDataTypes';

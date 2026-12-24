@@ -5,13 +5,13 @@ import { CalendarDays, ChevronLeft, ChevronRight, Plus } from 'lucide-react-nati
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 
-import { useTheme } from '../theme/useTheme';
+import { useTheme } from '@/theme/useTheme';
 
-import CalendarTaskCard from '../components/calendar/CalendarTaskCard';
-import MonthDatePicker from '../components/calendar/MonthDatePicker';
+import CalendarTaskCard from '@/components/calendar/CalendarTaskCard';
+import MonthDatePicker from '@/components/calendar/MonthDatePicker';
 
-import { useAppData } from '../contexts/AppDataContext/useAppData';
-import { RootStackParamList } from '../navigation/types';
+import { useAppData } from '@/contexts/AppDataContext/useAppData';
+import { RootStackParamList } from '@/navigation/types';
 import {
   addDays,
   CalendarDay,
@@ -22,7 +22,7 @@ import {
   getMonthDays,
   getWeekDays,
   parseDate,
-} from '../utils/calendar.utils';
+} from '@/utils/calendar.utils';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Calendar'>;
 

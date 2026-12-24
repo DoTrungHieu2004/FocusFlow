@@ -5,20 +5,20 @@ import { FolderKanban, Plus, Search, SlidersHorizontal } from 'lucide-react-nati
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
-import { radius } from '../../constants/radius';
-import { TAB_BAR_HEIGHT } from '../../constants/layout';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
+import { TAB_BAR_HEIGHT } from '@/constants/layout';
 
-import { Project } from '../../data/projects';
+import { Project } from '@/data/projects';
 
-import ProjectFilters, { ProjectFilter } from '../../components/projects/ProjectFilters';
-import ProjectOverview from '../../components/projects/ProjectOverview';
-import ProjectCard from '../../components/projects/ProjectCard';
-import AddProjectModal from '../../components/projects/AddProjectModal';
+import ProjectFilters, { ProjectFilter } from '@/components/projects/ProjectFilters';
+import ProjectOverview from '@/components/projects/ProjectOverview';
+import ProjectCard from '@/components/projects/ProjectCard';
+import AddProjectModal from '@/components/projects/AddProjectModal';
 
-import { useAppData } from '../../contexts/AppDataContext/useAppData';
-import { RootStackParamList } from '../../navigation/types';
+import { useAppData } from '@/contexts/AppDataContext/useAppData';
+import { RootStackParamList } from '@/navigation/types';
 
 export default function ProjectsScreen() {
   const { theme } = useTheme();

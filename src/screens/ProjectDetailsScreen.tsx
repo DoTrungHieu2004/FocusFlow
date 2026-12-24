@@ -11,15 +11,15 @@ import {
   Trash,
 } from 'lucide-react-native';
 
-import { useTheme } from '../theme/useTheme';
-import { spacing } from '../constants/spacing';
-import { radius } from '../constants/radius';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
 
-import { Project } from '../data/projects';
-import { Task } from '../data/tasks';
+import { Project } from '@/data/projects';
+import { Task } from '@/data/tasks';
 
-import TaskListItem from '../components/tasks/TaskListItem';
-import EditProjectModal from '../components/projects/EditProjectModal';
+import TaskListItem from '@/components/tasks/TaskListItem';
+import EditProjectModal from '@/components/projects/EditProjectModal';
 
 interface Props {
   project: Project;

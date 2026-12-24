@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 import { CheckCircle2, FolderKanban, Target } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { AppCard, AppText } from '../ui';
+import { AppCard, AppText } from '@/components/ui';
 
 interface Props {
   completedTasks: number;

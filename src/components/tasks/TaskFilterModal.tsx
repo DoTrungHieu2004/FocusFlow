@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SlidersHorizontal, X } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
-import { radius } from '../../constants/radius';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
 
-import { TaskPriority } from '../../data/tasks';
+import { TaskPriority } from '@/data/tasks';
 
 export type PriorityFilter = 'all' | TaskPriority;
 export type TaskSort = 'dueDate' | 'priority';

@@ -1,9 +1,9 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CheckCircle2, Clock3 } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
+import { useTheme } from '@/theme/useTheme';
 
-import { Task } from '../../data/tasks';
+import { Task } from '@/data/tasks';
 
 interface CalendarTaskCardProps {
   task: Task;

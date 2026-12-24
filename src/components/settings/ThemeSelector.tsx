@@ -1,11 +1,11 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Check, Monitor, Moon, Sun } from 'lucide-react-native';
 
-import { ThemeMode } from '../../theme/types';
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { ThemeMode } from '@/theme/types';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { AppText } from '../ui';
+import { AppText } from '@/components/ui';
 
 const options: {
   value: ThemeMode;

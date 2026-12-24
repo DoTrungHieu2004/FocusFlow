@@ -1,10 +1,10 @@
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
-import { radius } from '../../constants/radius';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
 
-import { ProjectStatus } from '../../data/projects';
+import { ProjectStatus } from '@/data/projects';
 
 export type ProjectFilter = 'all' | ProjectStatus;
 

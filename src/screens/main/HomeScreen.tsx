@@ -4,19 +4,19 @@ import { ChevronRight } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-import { AppDivider, AppText } from '../../components/ui';
-import { DashboardHeader } from '../../components/home/DashboardHeader';
-import { DailyOverviewCard } from '../../components/home/DailyOverviewCard';
-import { QuickActions } from '../../components/home/QuickActions';
-import { TaskItem } from '../../components/home/TaskItem';
-import { ProjectSection } from '../../components/home/ProjectSection';
-import { UpcomingSection } from '../../components/home/UpcomingSection';
+import { AppDivider, AppText } from '@/components/ui';
+import { DashboardHeader } from '@/components/home/DashboardHeader';
+import { DailyOverviewCard } from '@/components/home/DailyOverviewCard';
+import { QuickActions } from '@/components/home/QuickActions';
+import { TaskItem } from '@/components/home/TaskItem';
+import { ProjectSection } from '@/components/home/ProjectSection';
+import { UpcomingSection } from '@/components/home/UpcomingSection';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { useAppData } from '../../contexts/AppDataContext/useAppData';
-import { RootStackParamList } from '../../navigation/types';
+import { useAppData } from '@/contexts/AppDataContext/useAppData';
+import { RootStackParamList } from '@/navigation/types';
 
 export default function HomeScreen() {
   const { theme } = useTheme();

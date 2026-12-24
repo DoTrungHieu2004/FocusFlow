@@ -5,16 +5,16 @@ import { ChevronLeft, Info, ShieldCheck } from 'lucide-react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 
-import { useTheme } from '../theme/useTheme';
-import { spacing } from '../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { ProfileStackParamList } from '../navigation/types';
+import { ProfileStackParamList } from '@/navigation/types';
 
-import { AppCard, AppText } from '../components/ui';
-import { ProfileSection } from '../components/profile/ProfileSection';
-import { ProfileMenuItem } from '../components/profile/ProfileMenuItem';
-import { ThemeSelector } from '../components/settings/ThemeSelector';
-import { SettingSwitch } from '../components/settings/SettingSwitch';
+import { AppCard, AppText } from '@/components/ui';
+import { ProfileSection } from '@/components/profile/ProfileSection';
+import { ProfileMenuItem } from '@/components/profile/ProfileMenuItem';
+import { ThemeSelector } from '@/components/settings/ThemeSelector';
+import { SettingSwitch } from '@/components/settings/SettingSwitch';
 
 type SettingsNavigationProp = NativeStackNavigationProp<ProfileStackParamList, 'Settings'>;
 

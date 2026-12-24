@@ -1,9 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { CheckCircle2, Circle, ListTodo } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
-import { radius } from '../../constants/radius';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
 
 interface TaskSummaryProps {
   total: number;

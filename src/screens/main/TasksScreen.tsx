@@ -5,22 +5,22 @@ import { CalendarDays, Plus, Search, SlidersHorizontal } from 'lucide-react-nati
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
-import { radius } from '../../constants/radius';
-import { TAB_BAR_CONTENT_OFFSET } from '../../constants/layout';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
+import { TAB_BAR_CONTENT_OFFSET } from '@/constants/layout';
 
-import { getTaskCategory, type Task, type TaskPriority } from '../../data/tasks';
-import { initialProjects } from '../../data/projects';
+import { getTaskCategory, type Task, type TaskPriority } from '@/data/tasks';
+import { initialProjects } from '@/data/projects';
 
-import TaskFilters, { TaskFilter } from '../../components/tasks/TaskFilters';
-import TaskSummary from '../../components/tasks/TaskSummary';
-import TaskListItem from '../../components/tasks/TaskListItem';
-import TaskFilterModal, { TaskFilterOptions } from '../../components/tasks/TaskFilterModal';
-import AddTaskModal from '../../components/tasks/AddTaskModal';
+import TaskFilters, { TaskFilter } from '@/components/tasks/TaskFilters';
+import TaskSummary from '@/components/tasks/TaskSummary';
+import TaskListItem from '@/components/tasks/TaskListItem';
+import TaskFilterModal, { TaskFilterOptions } from '@/components/tasks/TaskFilterModal';
+import AddTaskModal from '@/components/tasks/AddTaskModal';
 
-import { useAppData } from '../../contexts/AppDataContext/useAppData';
-import { RootStackParamList } from '../../navigation/types';
+import { useAppData } from '@/contexts/AppDataContext/useAppData';
+import { RootStackParamList } from '@/navigation/types';
 
 export default function TasksScreen() {
   const { theme } = useTheme();

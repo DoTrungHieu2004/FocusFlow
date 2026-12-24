@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 import { CalendarDays, Plus } from 'lucide-react-native';
 
-import { spacing } from '../../constants/spacing';
-import { AppButton, AppText } from '../ui';
+import { spacing } from '@/constants/spacing';
+import { AppButton, AppText } from '@/components/ui';
 
 interface QuickActionsProps {
   onAddTask?: () => void;

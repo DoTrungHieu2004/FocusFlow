@@ -7,10 +7,10 @@ import {
 } from 'react-native';
 import { LucideIcon } from 'lucide-react-native';
 
-import { useTheme } from '../../../theme/useTheme';
-import { spacing } from '../../../constants/spacing';
-import { radius } from '../../../constants/radius';
-import { AppText } from '../AppText';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
+import { AppText } from '@/components/ui/AppText';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
 type ButtonSize = 'small' | 'medium' | 'large';

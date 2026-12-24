@@ -2,18 +2,18 @@ import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CircleHelp, Info, LockKeyhole, LogOut, Settings, UserRoundPen } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { getProductivitySummary } from '../../data/insights';
-import { initialProfile } from '../../data/profile';
+import { getProductivitySummary } from '@/data/insights';
+import { initialProfile } from '@/data/profile';
 
-import { AppText } from '../../components/ui';
-import { ProfileHeader } from '../../components/profile/ProfileHeader';
-import { ProfileStats } from '../../components/profile/ProfileStats';
-import { ProfileSection } from '../../components/profile/ProfileSection';
-import { ProfileMenuItem } from '../../components/profile/ProfileMenuItem';
-import { useAppData } from '../../contexts/AppDataContext/useAppData';
+import { AppText } from '@/components/ui';
+import { ProfileHeader } from '@/components/profile/ProfileHeader';
+import { ProfileStats } from '@/components/profile/ProfileStats';
+import { ProfileSection } from '@/components/profile/ProfileSection';
+import { ProfileMenuItem } from '@/components/profile/ProfileMenuItem';
+import { useAppData } from '@/contexts/AppDataContext/useAppData';
 
 export default function ProfileScreen() {
   const { theme } = useTheme();

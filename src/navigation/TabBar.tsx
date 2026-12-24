@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ChartNoAxesCombined, CheckSquare, Folder, House, UserRound } from 'lucide-react-native';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 
-import { useTheme } from '../theme/useTheme';
+import { useTheme } from '@/theme/useTheme';
 
 const TAB_ITEMS = {
   HomeTab: { label: 'Home', icon: House },

@@ -1,11 +1,11 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { Project } from '../../data/dashboard';
+import { Project } from '@/data/dashboard';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
-import { radius } from '../../constants/radius';
-import { AppCard, AppText } from '../ui';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
+import { AppCard, AppText } from '@/components/ui';
 
 interface ProjectSectionProps {
   projects: Project[];

@@ -3,14 +3,14 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 
 import { CalendarDays, Clock3, X } from 'lucide-react-native';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 
-import { useTheme } from '../../theme/useTheme';
-import { radius } from '../../constants/radius';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { radius } from '@/constants/radius';
+import { spacing } from '@/constants/spacing';
 
-import { getTaskCategory, Task, TaskPriority, toDateKey } from '../../data/tasks';
-import { Project } from '../../data/projects';
+import { getTaskCategory, Task, TaskPriority, toDateKey } from '@/data/tasks';
+import { Project } from '@/data/projects';
 
-import ProjectPicker from '../common/ProjectPicker';
+import ProjectPicker from '@/components/common/ProjectPicker';
 
 interface EditTaskModalProps {
   visible: boolean;

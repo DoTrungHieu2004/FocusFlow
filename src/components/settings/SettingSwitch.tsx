@@ -1,9 +1,9 @@
 import { StyleSheet, Switch, View } from 'react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { AppText } from '../ui';
+import { AppText } from '@/components/ui';
 
 interface SettingSwitchProps {
   title: string;

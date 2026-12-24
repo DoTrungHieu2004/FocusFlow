@@ -13,11 +13,11 @@ import {
 import { X } from 'lucide-react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 
-import { useTheme } from '../../theme/useTheme';
-import { radius } from '../../constants/radius';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { radius } from '@/constants/radius';
+import { spacing } from '@/constants/spacing';
 
-import { Project } from '../../data/projects';
+import { Project } from '@/data/projects';
 
 interface Props {
   visible: boolean;

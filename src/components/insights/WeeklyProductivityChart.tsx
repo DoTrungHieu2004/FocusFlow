@@ -2,12 +2,12 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Line, Rect, Text as SvgText } from 'react-native-svg';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { WeeklyProductivityItem } from '../../data/insights';
+import { WeeklyProductivityItem } from '@/data/insights';
 
-import { AppCard, AppText } from '../ui';
+import { AppCard, AppText } from '@/components/ui';
 
 interface Props {
   data: WeeklyProductivityItem[];

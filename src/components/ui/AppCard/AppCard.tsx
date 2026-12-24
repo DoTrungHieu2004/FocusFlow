@@ -1,8 +1,8 @@
 import { StyleSheet, View, type ViewProps } from 'react-native';
 
-import { spacing } from '../../../constants/spacing';
-import { radius } from '../../../constants/radius';
-import { useTheme } from '../../../theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
+import { useTheme } from '@/theme/useTheme';
 
 interface AppCardProps extends ViewProps {
   variant?: 'outlined' | 'elevated';

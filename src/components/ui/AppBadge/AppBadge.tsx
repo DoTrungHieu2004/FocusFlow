@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 
-import { useTheme } from '../../../theme/useTheme';
-import { spacing } from '../../../constants/spacing';
-import { radius } from '../../../constants/radius';
-import { AppText } from '../AppText';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { radius } from '@/constants/radius';
+import { AppText } from '@/components/ui/AppText';
 
 type BadgeVariant = 'primary' | 'success' | 'warning' | 'error' | 'info' | 'neutral';
 

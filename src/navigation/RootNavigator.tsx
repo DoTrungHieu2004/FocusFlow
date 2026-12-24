@@ -5,7 +5,7 @@ import { RootStackParamList } from './types';
 import MainTabNavigator from './MainTabNavigator';
 import { TaskDetailsRoute } from './stacks/TasksNavigator';
 import { ProjectDetailsRoute } from './stacks/ProjectsNavigator';
-import CalendarScreen from '../screens/CalendarScreen';
+import CalendarScreen from '@/screens/CalendarScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 

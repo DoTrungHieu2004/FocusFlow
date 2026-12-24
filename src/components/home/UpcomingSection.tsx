@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 import { CalendarClock } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
-import { AppBadge, AppCard, AppIcon, AppText } from '../ui';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
+import { AppBadge, AppCard, AppIcon, AppText } from '@/components/ui';
 
 export function UpcomingSection() {
   const { theme } = useTheme();

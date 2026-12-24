@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Check, ChevronDown, FolderKanban } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { radius } from '../../constants/radius';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { radius } from '@/constants/radius';
+import { spacing } from '@/constants/spacing';
 
-import { Project } from '../../data/projects';
+import { Project } from '@/data/projects';
 
 interface Props {
   projects: Project[];

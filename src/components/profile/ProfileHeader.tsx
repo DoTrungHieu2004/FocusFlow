@@ -1,12 +1,12 @@
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { Camera, UserRound } from 'lucide-react-native';
 
-import { useTheme } from '../../theme/useTheme';
-import { spacing } from '../../constants/spacing';
+import { useTheme } from '@/theme/useTheme';
+import { spacing } from '@/constants/spacing';
 
-import { UserProfile } from '../../data/profile';
+import { UserProfile } from '@/data/profile';
 
-import { AppText } from '../ui';
+import { AppText } from '@/components/ui';
 
 interface Props {
   profile: UserProfile;
