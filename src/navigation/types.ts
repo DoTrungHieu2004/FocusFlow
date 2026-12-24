@@ -23,6 +23,7 @@ export type MainTabParamList = {
 
 export type RootStackParamList = {
   MainTabs: NavigatorScreenParams<MainTabParamList>;
+  Calendar: undefined;
   TaskDetails: {
     taskId: string;
   };

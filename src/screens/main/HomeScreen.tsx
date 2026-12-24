@@ -1,6 +1,8 @@
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChevronRight } from 'lucide-react-native';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { AppDivider, AppText } from '../../components/ui';
 import { DashboardHeader } from '../../components/home/DashboardHeader';
@@ -14,10 +16,13 @@ import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../constants/spacing';
 
 import { useAppData } from '../../contexts/AppDataContext/useAppData';
+import { RootStackParamList } from '../../navigation/types';
 
 export default function HomeScreen() {
   const { theme } = useTheme();
   const { colors } = theme;
+
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const { tasks, projects, toggleTask } = useAppData();
 
@@ -32,7 +37,7 @@ export default function HomeScreen() {
   };
 
   const handleOpenCalendar = () => {
-    Alert.alert('Calendar', 'Calendar screen will be implemented later.');
+    navigation.navigate('Calendar');
   };
 
   return (
