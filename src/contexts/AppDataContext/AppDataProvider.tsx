@@ -4,7 +4,7 @@ import { initialTasks, type Task } from '@/data/tasks';
 import { initialProjects, type Project } from '@/data/projects';
 
 import { appDataReducer } from './appDataReducer';
-import type { AppDataContextValue } from './appDataTypes';
+import type { AppDataContextValue, AppDataState } from './appDataTypes';
 import { AppDataContext } from './AppDataContext';
 
 interface AppDataProviderProps {
@@ -14,11 +14,14 @@ interface AppDataProviderProps {
 const createId = (prefix: string) =>
   `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 
+const initialState: AppDataState = {
+  tasks: initialTasks,
+  projects: initialProjects,
+  isHydrated: false,
+};
+
 export default function AppDataProvider({ children }: AppDataProviderProps) {
-  const [state, dispatch] = useReducer(appDataReducer, {
-    tasks: initialTasks,
-    projects: initialProjects,
-  });
+  const [state, dispatch] = useReducer(appDataReducer, initialState);
 
   // -------------------------
   // Task actions
@@ -115,6 +118,8 @@ export default function AppDataProvider({ children }: AppDataProviderProps) {
       tasks: state.tasks,
       projects: state.projects,
 
+      isLoading: !state.isHydrated,
+
       addTask,
       updateTask,
       deleteTask,
@@ -123,6 +128,7 @@ export default function AppDataProvider({ children }: AppDataProviderProps) {
       addProject,
       updateProject,
       deleteProject,
+
       projectsWithProgress,
 
       getTaskById,
@@ -136,17 +142,23 @@ export default function AppDataProvider({ children }: AppDataProviderProps) {
     [
       state.tasks,
       state.projects,
+      state.isHydrated,
+
       addTask,
       updateTask,
       deleteTask,
       toggleTask,
+
       addProject,
       updateProject,
       deleteProject,
+
       projectsWithProgress,
+
       getTaskById,
       getProjectById,
       getProjectTasks,
+
       completedTasks,
       remainingTasks,
       completionRate,
